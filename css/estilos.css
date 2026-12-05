@@ -1,0 +1,168 @@
+/* ==========================================================
+   Biblioteca Beatriz - estilos base
+   Se carga DESPUÉS de Bootstrap 5.3 para poder sobrescribirlo.
+   ========================================================== */
+
+/* ---------- 1. Colores (modo claro por defecto) ---------- */
+:root {
+  --bb-fondo: #FFF8EE;
+  --bb-superficie: #FFFFFF;
+  --bb-texto: #2B1D12;
+  --bb-texto-suave: #5C4636;
+  --bb-principal: #7A1F3D;
+  --bb-principal-hover: #5E1730;
+  --bb-sobre-principal: #FFFFFF;
+  --bb-borde: #C9B8A3;
+  --bb-foco: #1F4FD8;
+  --bb-error: #B00020;
+  --bb-exito: #1B6B3A;
+
+  /* Conectar con Bootstrap */
+  --bs-body-bg: var(--bb-fondo);
+  --bs-body-color: var(--bb-texto);
+  --bs-body-font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --bs-body-font-size: 1.0625rem;
+  --bs-body-line-height: 1.6;
+  --bs-link-color: var(--bb-principal);
+  --bs-link-hover-color: var(--bb-principal-hover);
+  --bs-border-color: var(--bb-borde);
+  --bs-secondary-color: var(--bb-texto-suave);
+  --bs-card-bg: var(--bb-superficie);
+}
+
+/* ---------- 2. Colores (modo oscuro) ---------- */
+[data-bs-theme="dark"] {
+  --bb-fondo: #1E1812;
+  --bb-superficie: #2A2118;
+  --bb-texto: #F5EBDD;
+  --bb-texto-suave: #D2C0AA;
+  --bb-principal: #F2A8C0;
+  --bb-principal-hover: #F8C5D6;
+  --bb-sobre-principal: #2B1D12;
+  --bb-borde: #6B5A48;
+  --bb-foco: #8FB4FF;
+  --bb-error: #FF9AA8;
+  --bb-exito: #7FD9A0;
+}
+
+/* ---------- 3. Tipografía ---------- */
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  color: var(--bb-texto);
+}
+h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
+h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); }
+p, li, label { max-width: 70ch; }
+
+/* Texto secundario con contraste suficiente (WCAG 1.4.3):
+   Bootstrap usa un gris fijo que no alcanza 4.5:1 sobre el fondo oscuro */
+.text-secondary { color: var(--bb-texto-suave) !important; }
+
+/* ---------- 4. Enlaces y botones ---------- */
+a { text-decoration: underline; text-underline-offset: 3px; }
+
+.btn {
+  min-height: 44px;           /* tamaño de objetivo táctil (WCAG 2.5.8) */
+  min-width: 44px;
+  font-weight: 600;
+}
+.btn-primary {
+  --bs-btn-bg: var(--bb-principal);
+  --bs-btn-border-color: var(--bb-principal);
+  --bs-btn-color: var(--bb-sobre-principal);
+  --bs-btn-hover-bg: var(--bb-principal-hover);
+  --bs-btn-hover-border-color: var(--bb-principal-hover);
+  --bs-btn-hover-color: var(--bb-sobre-principal);
+  --bs-btn-active-bg: var(--bb-principal-hover);
+  --bs-btn-active-border-color: var(--bb-principal-hover);
+  --bs-btn-active-color: var(--bb-sobre-principal);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--bb-principal);
+  --bs-btn-border-color: var(--bb-principal);
+  --bs-btn-hover-bg: var(--bb-principal);
+  --bs-btn-hover-border-color: var(--bb-principal);
+  --bs-btn-hover-color: var(--bb-sobre-principal);
+  --bs-btn-active-bg: var(--bb-principal);
+  --bs-btn-active-color: var(--bb-sobre-principal);
+}
+
+/* ---------- 5. Foco visible para teclado (WCAG 2.4.7 y 2.4.11) ---------- */
+:focus-visible,
+.btn:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible,
+.form-check-input:focus-visible,
+.nav-link:focus-visible {
+  outline: 3px solid var(--bb-foco);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+/* ---------- 6. Enlace "Saltar al contenido" (WCAG 2.4.1) ---------- */
+.saltar-contenido {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 2000;
+  padding: .75rem 1rem;
+  background: var(--bb-principal);
+  color: var(--bb-sobre-principal);
+  border-radius: .375rem;
+  font-weight: 600;
+}
+.saltar-contenido:focus { top: 1rem; }
+
+/* ---------- 7. Barra de navegación ---------- */
+.navbar {
+  background: var(--bb-superficie);
+  border-bottom: 1px solid var(--bb-borde);
+}
+.navbar .nav-link {
+  color: var(--bb-texto);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+.navbar .nav-link:hover { color: var(--bb-principal); }
+.navbar .nav-link[aria-current="page"] {
+  color: var(--bb-principal);
+  font-weight: 700;
+  border-bottom: 3px solid var(--bb-principal);   /* no depende solo del color */
+}
+
+/* ---------- 8. Formularios ---------- */
+.form-control, .form-select {
+  background-color: var(--bb-superficie);
+  color: var(--bb-texto);
+  border: 2px solid var(--bb-borde);
+  min-height: 44px;
+}
+.form-text { color: var(--bb-texto-suave); }
+.invalid-feedback { color: var(--bb-error); font-weight: 600; }
+.valid-feedback { color: var(--bb-exito); font-weight: 600; }
+.form-control.is-invalid, .form-select.is-invalid { border-color: var(--bb-error); }
+.form-control.is-valid, .form-select.is-valid { border-color: var(--bb-exito); }
+
+/* ---------- 9. Tarjetas ---------- */
+.card {
+  background: var(--bb-superficie);
+  border: 1px solid var(--bb-borde);
+}
+
+/* ---------- 10. Pie de página ---------- */
+footer {
+  border-top: 1px solid var(--bb-borde);
+  color: var(--bb-texto-suave);
+}
+
+/* ---------- 11. Movimiento reducido (WCAG 2.3.3) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estadísticas - Biblioteca Beatriz</title>
+  <meta name="description" content="Cuántos libros has leído por mes, por año y en total.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/estilos.css" rel="stylesheet">
+  <script src="js/tema.js"></script>
+  <style>
+    .barra-fondo { background: var(--bb-borde); border-radius: .25rem; height: 14px; min-width: 120px; }
+    .barra { background: var(--bb-principal); height: 100%; border-radius: .25rem; }
+    .dato-grande { font-family: "Lora", Georgia, serif; font-size: 2.2rem; font-weight: 700; color: var(--bb-principal); line-height: 1.1; }
+    table { color: var(--bb-texto); }
+    caption { color: var(--bb-texto-suave); caption-side: top; }
+  </style>
+</head>
+<body>
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header>
+    <nav class="navbar navbar-expand-md" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand" href="biblioteca.html">Biblioteca Beatriz</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#menu" aria-controls="menu" aria-expanded="false"
+                aria-label="Abrir o cerrar el menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="biblioteca.html">Mi biblioteca</a></li>
+            <li class="nav-item"><a class="nav-link" href="registrar.html">Registrar libro</a></li>
+            <li class="nav-item"><a class="nav-link" href="estadisticas.html" aria-current="page">Estadísticas</a></li>
+          </ul>
+          <button id="btn-tema" class="btn btn-outline-primary" type="button" aria-pressed="false">Modo oscuro</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido" class="container py-4">
+    <h1>Estadísticas de lectura</h1>
+
+    <div id="vacio" class="alert alert-info d-none">
+      Todavía no hay datos para mostrar. <a href="registrar.html">Registra tu primer libro</a>.
+    </div>
+
+    <div id="contenido-datos">
+      <section aria-labelledby="titulo-resumen" class="mb-5">
+        <h2 id="titulo-resumen">Resumen</h2>
+        <dl class="row g-4 mb-0">
+          <div class="col-6 col-md-3">
+            <dt class="fw-normal text-secondary">Libros leídos en total</dt>
+            <dd id="dato-total" class="dato-grande mb-0">0</dd>
+          </div>
+          <div class="col-6 col-md-3">
+            <dt class="fw-normal text-secondary">Leídos este año</dt>
+            <dd id="dato-anio" class="dato-grande mb-0">0</dd>
+          </div>
+          <div class="col-6 col-md-3">
+            <dt class="fw-normal text-secondary">Puntaje promedio</dt>
+            <dd id="dato-promedio" class="dato-grande mb-0">0</dd>
+          </div>
+          <div class="col-6 col-md-3">
+            <dt class="fw-normal text-secondary">Libros favoritos</dt>
+            <dd id="dato-fav" class="dato-grande mb-0">0</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="titulo-anios" class="mb-5">
+        <h2 id="titulo-anios">Libros por año</h2>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <caption>Cantidad de libros leídos en cada año</caption>
+            <thead>
+              <tr><th scope="col">Año</th><th scope="col">Libros</th><th scope="col"><span class="visually-hidden">Gráfico</span></th></tr>
+            </thead>
+            <tbody id="tabla-anios"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="titulo-meses" class="mb-5">
+        <h2 id="titulo-meses">Libros por mes</h2>
+        <div class="mb-3" style="max-width: 240px;">
+          <label for="anio" class="form-label">Elige el año</label>
+          <select id="anio" class="form-select"></select>
+        </div>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <caption id="cap-meses">Cantidad de libros leídos en cada mes</caption>
+            <thead>
+              <tr><th scope="col">Mes</th><th scope="col">Libros</th><th scope="col"><span class="visually-hidden">Gráfico</span></th></tr>
+            </thead>
+            <tbody id="tabla-meses"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="container py-4 mt-4">
+    <p class="mb-0">Biblioteca Beatriz · Prototipo de la Actividad 7 · Interacción Humano Computador</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/datos.js"></script>
+  <script src="js/estadisticas.js"></script>
+</body>
+</html>
